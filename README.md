@@ -48,7 +48,7 @@ passes.
 | Docker minor and patch | grouped as `Docker images`, manual merge |
 | npm and NuGet minor | grouped per ecosystem, manual merge |
 | Major updates | one pull request each, manual merge |
-| Node.js in Dockerfiles, `.nvmrc` and `mise.toml` | always one group, manual merge (digests stay in `Docker digests`) |
+| Node.js in Dockerfiles, `.nvmrc` and `mise.toml` | always one group, manual merge (digests stay in `Docker digests`); `.nvmrc` follows the `node` Docker image, so both pass the three-day wait together |
 | .NET major (`mcr.microsoft.com/dotnet/*` images, `global.json` SDK) | one group, manual merge; `<TargetFramework>` still needs a hand edit |
 | `Velopack` and `vpk` | always one group, manual merge |
 | Playwright image and npm package | always one group, manual merge |

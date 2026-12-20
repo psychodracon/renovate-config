@@ -17,6 +17,17 @@
   "osvVulnerabilityAlerts": true,
   "platformAutomerge": false,
   "automergeStrategy": "merge-commit",
+  "nvm": { "enabled": false },
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Read the Node.js version in .nvmrc from the node Docker image, so it passes the release age together with the Dockerfile base image.",
+      "managerFilePatterns": ["/(^|/)\\.nvmrc$/"],
+      "matchStrings": ["^v?(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+      "depNameTemplate": "node",
+      "datasourceTemplate": "docker"
+    }
+  ],
   "packageRules": [
     {
       "description": "Wait 3 days after a release, except for vulnerability fixes.",
@@ -95,7 +106,7 @@
     },
     {
       "description": "Keep Node.js in Dockerfiles, .nvmrc and mise.toml on the same version.",
-      "matchManagers": ["dockerfile", "nvm", "mise"],
+      "matchManagers": ["dockerfile", "custom.regex", "mise"],
       "matchDepNames": ["node"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "groupName": "Node.js",
