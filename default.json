@@ -35,9 +35,10 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Do not wait for releases of our own packages and actions.",
+      "description": "Do not wait for releases or the weekly window for our own packages and actions.",
       "matchPackageNames": ["@psychodracon/**", "psychodracon/**"],
-      "minimumReleaseAge": null
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"]
     },
     {
       "description": "Pin Dockerfile base images to a digest.",
@@ -103,6 +104,12 @@
       "matchManagers": ["nuget"],
       "matchUpdateTypes": ["minor"],
       "groupName": "NuGet minor dependencies"
+    },
+    {
+      "description": "Keep our own npm packages out of the scheduled npm groups, so they update any day; patch still merges itself.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@psychodracon/**"],
+      "groupName": "psychodracon packages"
     },
     {
       "description": "Keep Node.js in Dockerfiles, .nvmrc and mise.toml on the same version, and open the update as soon as the node image is published, since Node.js releases often carry security fixes.",
