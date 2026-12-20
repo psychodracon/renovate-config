@@ -93,6 +93,12 @@
       "automerge": true
     },
     {
+      "description": "Keep our own npm packages out of the scheduled npm groups, so they update any day; patch still merges itself.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@psychodracon/**"],
+      "groupName": "psychodracon packages"
+    },
+    {
       "description": "Merge NuGet patch updates.",
       "matchManagers": ["nuget"],
       "matchUpdateTypes": ["patch", "pin"],
@@ -104,12 +110,6 @@
       "matchManagers": ["nuget"],
       "matchUpdateTypes": ["minor"],
       "groupName": "NuGet minor dependencies"
-    },
-    {
-      "description": "Keep our own npm packages out of the scheduled npm groups, so they update any day; patch still merges itself.",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["@psychodracon/**"],
-      "groupName": "psychodracon packages"
     },
     {
       "description": "Keep Node.js in Dockerfiles, .nvmrc and mise.toml on the same version, and open the update as soon as the node image is published, since Node.js releases often carry security fixes.",

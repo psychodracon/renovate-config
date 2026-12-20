@@ -44,8 +44,8 @@ passes.
 | Docker digest and pin | grouped as `Docker digests`, automerged |
 | GitHub Actions minor, patch, pin and digest | grouped as `GitHub Actions`, automerged |
 | npm patch and pin | grouped, automerged |
-| `@psychodracon` npm packages | own group `psychodracon packages`, any day, patch automerged |
 | npm dev dependency minor | grouped, automerged |
+| `@psychodracon` npm packages | own group `psychodracon packages`, any day, patch automerged |
 | NuGet patch and pin | grouped, automerged |
 | Docker minor and patch | grouped as `Docker images`, manual merge |
 | npm and NuGet minor | grouped per ecosystem, manual merge |
