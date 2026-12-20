@@ -105,11 +105,13 @@
       "groupName": "NuGet minor dependencies"
     },
     {
-      "description": "Keep Node.js in Dockerfiles, .nvmrc and mise.toml on the same version.",
+      "description": "Keep Node.js in Dockerfiles, .nvmrc and mise.toml on the same version, and open the update as soon as the node image is published, since Node.js releases often carry security fixes.",
       "matchManagers": ["dockerfile", "custom.regex", "mise"],
       "matchDepNames": ["node"],
       "matchUpdateTypes": ["major", "minor", "patch"],
       "groupName": "Node.js",
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"],
       "automerge": false
     },
     {

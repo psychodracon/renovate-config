@@ -34,7 +34,7 @@ Changes to `default.json` apply to every repository on its next Renovate run; th
 ## Usage
 
 Routine updates are opened on Sundays between 07:00 and 10:00 (Europe/Warsaw), once a release is
-three days old. Vulnerability fixes skip both and are opened at any time. Commit messages are
+three days old. Vulnerability fixes and Node.js updates skip both and are opened at any time. Commit messages are
 conventional (`chore(deps): ...`), and pull requests merge themselves with a merge commit once CI
 passes.
 
@@ -48,7 +48,7 @@ passes.
 | Docker minor and patch | grouped as `Docker images`, manual merge |
 | npm and NuGet minor | grouped per ecosystem, manual merge |
 | Major updates | one pull request each, manual merge |
-| Node.js in Dockerfiles, `.nvmrc` and `mise.toml` | always one group, manual merge (digests stay in `Docker digests`); `.nvmrc` follows the `node` Docker image, so both pass the three-day wait together |
+| Node.js in Dockerfiles, `.nvmrc` and `mise.toml` | always one group, opened as soon as the `node` image is published (no three-day wait, any day), manual merge; `.nvmrc` follows the image, so it never runs ahead of it; digests stay in `Docker digests` |
 | .NET major (`mcr.microsoft.com/dotnet/*` images, `global.json` SDK) | one group, manual merge; `<TargetFramework>` still needs a hand edit |
 | `Velopack` and `vpk` | always one group, manual merge |
 | Playwright image and npm package | always one group, manual merge |
