@@ -34,7 +34,8 @@ Changes to `default.json` apply to every repository on its next Renovate run; th
 ## Usage
 
 Routine updates are opened on Sundays between 07:00 and 10:00 (Europe/Warsaw), once a release is
-three days old. Vulnerability fixes and Node.js updates skip both and are opened at any time. Commit messages are
+three days old. Vulnerability fixes, Node.js updates and our own `@psychodracon` packages skip both
+and are opened at any time. Commit messages are
 conventional (`chore(deps): ...`), and pull requests merge themselves with a merge commit once CI
 passes.
 
@@ -44,6 +45,7 @@ passes.
 | GitHub Actions minor, patch, pin and digest | grouped as `GitHub Actions`, automerged |
 | npm patch and pin | grouped, automerged |
 | npm dev dependency minor | grouped, automerged |
+| `@psychodracon` npm packages | own group `psychodracon packages`, any day, patch automerged |
 | NuGet patch and pin | grouped, automerged |
 | Docker minor and patch | grouped as `Docker images`, manual merge |
 | npm and NuGet minor | grouped per ecosystem, manual merge |

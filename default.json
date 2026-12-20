@@ -35,9 +35,10 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Do not wait for releases of our own packages and actions.",
+      "description": "Do not wait for releases or the weekly window for our own packages and actions.",
       "matchPackageNames": ["@psychodracon/**", "psychodracon/**"],
-      "minimumReleaseAge": null
+      "minimumReleaseAge": null,
+      "schedule": ["at any time"]
     },
     {
       "description": "Pin Dockerfile base images to a digest.",
@@ -90,6 +91,12 @@
       "matchUpdateTypes": ["minor"],
       "groupName": "npm dev minor dependencies",
       "automerge": true
+    },
+    {
+      "description": "Keep our own npm packages out of the scheduled npm groups, so they update any day; patch still merges itself.",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@psychodracon/**"],
+      "groupName": "psychodracon packages"
     },
     {
       "description": "Merge NuGet patch updates.",
