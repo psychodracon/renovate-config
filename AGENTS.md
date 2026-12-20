@@ -16,11 +16,11 @@ CI runs the same validation.
 
 - There are no releases: `default.json` on `main` applies to every repository on its next Renovate run.
 - Later `packageRules` override earlier ones. Order: general rules, then Docker, GitHub Actions, npm,
-  NuGet, and the version-sync groups (Playwright, Velopack) last.
+  NuGet, and the version-sync groups (Node.js, .NET, Playwright, Velopack) last.
 - Every rule has a `description` that states the policy in one sentence.
 
 ## Boundaries
 
 - **Ask first:** loosening auto-merge rules or the 3-day release age; anything that changes behaviour for
   all repositories at once.
-- **Never:** split the Playwright or Velopack groups; their versions must update together.
+- **Never:** split the Node.js, Playwright or Velopack groups; their versions must update together.
